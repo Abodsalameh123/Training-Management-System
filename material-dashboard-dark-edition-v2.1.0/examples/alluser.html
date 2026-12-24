@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Users Notifications</title>
+  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:400,700|Material+Icons" />
+  <link href="../assets/css/material-dashboard.css?v=2.1.0" rel="stylesheet" />
+  <link href="../assets/css/admin-theme.css?v=2.1.2" rel="stylesheet" />
+  <style>
+    #addNotificationModal,
+    #deleteNotificationModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1050;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    #addNotificationModal:target,
+    #deleteNotificationModal:target {
+      display: flex;
+    }
+
+    .notification-modal-content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 500px;
+      border-radius: 6px;
+      background: #fff;
+      box-shadow: 0 16px 38px -12px rgba(0, 0, 0, 0.56);
+    }
+
+    .notification-modal-header,
+    .notification-modal-body,
+    .notification-modal-footer {
+      padding: 1rem 1.5rem;
+    }
+
+    .notification-modal-header,
+    .notification-modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #eee;
+    }
+
+    .notification-modal-header h4 {
+      margin: 0;
+    }
+
+    .notification-modal-footer {
+      justify-content: flex-end;
+      gap: 0.5rem;
+      border-top: 1px solid #eee;
+      border-bottom: 0;
+    }
+
+    .notification-modal-close {
+      color: #718996;
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    .notification-modal-backdrop {
+      position: absolute;
+      inset: 0;
+    }
+  </style>
+</head>
+
+<body class="dark-edition">
+  <div class="wrapper">
+    <div class="sidebar" data-color="purple" data-background-color="black" data-image="../assets/img/sidebar-2.jpg">
+      <div class="logo">
+        <a href="./dashboard.html" class="simple-text logo-normal">Dashboard</a>
+      </div>
+      <div class="sidebar-wrapper">
+        <ul class="nav">
+          <li class="nav-item">
+            <a class="nav-link" href="./dashboard.html">
+              <i class="material-icons">dashboard</i>
+              <p>Users</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./user.html">
+              <i class="material-icons">person</i>
+              <p>Latest News</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./tables.html">
+              <i class="material-icons">content_paste</i>
+              <p>Training Courses</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./typography.html">
+              <i class="material-icons">library_books</i>
+              <p>Latest Events</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./icons.html">
+              <i class="material-icons">bubble_chart</i>
+              <p>Attended Courses and Events</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./map.html">
+              <i class="material-icons">location_ons</i>
+              <p>JOBS</p>
+            </a>
+            <div>
+              <ul class="nav">
+                <li class="nav-item">
+                  <a class="nav-link" href="./map.html"><span class="sidebar-mini">JOB MANAGEMENT</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="./location.html"><span class="sidebar-mini">recipients cv</span></a>
+                </li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./notifications.html">
+              <i class="material-icons">notifications</i>
+              <p>Feedback</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./police.html">
+              <i class="material-icons">unarchive</i>
+              <p>policy and privacy</p>
+            </a>
+          </li>
+          <li class="nav-item active">
+            <a class="nav-link" href="./alluser.html">
+              <i class="material-icons">notifications</i>
+              <p>Notifications</p>
+            </a>
+            <div>
+              <ul class="nav">
+                <li class="nav-item active">
+                  <a class="nav-link" href="./alluser.html"><span class="sidebar-mini">All users</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="./speacil.html"><span class="sidebar-mini">Special notifications users</span></a>
+                </li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div id="deleteNotificationModal" role="dialog" aria-modal="true" aria-labelledby="deleteNotificationTitle">
+      <a href="#" class="notification-modal-backdrop" aria-label="Close dialog"></a>
+      <div class="notification-modal-content">
+        <div class="notification-modal-header">
+          <h4 id="deleteNotificationTitle">Delete Notification?</h4>
+          <a href="#" class="notification-modal-close" aria-label="Close">&times;</a>
+        </div>
+        <div class="notification-modal-body">
+          <p id="deleteNotificationMessage">Are you sure you want to delete this notification?</p>
+          <small class="text-muted">This action cannot be undone.</small>
+          <div id="notificationDeleteError" class="alert alert-danger mt-3" role="alert" style="display: none;"></div>
+        </div>
+        <div class="notification-modal-footer">
+          <a href="#" class="btn btn-default">Cancel</a>
+          <button type="button" class="btn btn-danger" id="confirmDeleteNotification">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-panel">
+      <nav class="navbar navbar-expand-lg navbar-transparent navbar-absolute fixed-top">
+        <div class="container-fluid">
+          <div class="navbar-wrapper">
+            <a class="navbar-brand" href="./alluser.html">Notifications</a>
+          </div>
+          <div class="navbar-form ml-auto">
+            <div class="input-group no-border">
+              <input id="notificationSearch" type="text" class="form-control" placeholder="Search..." aria-label="Search notifications">
+              <button type="button" class="btn btn-default btn-round btn-just-icon" aria-label="Search">
+                <i class="material-icons">search</i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <div class="content">
+        <div class="container-fluid">
+          <div class="card">
+            <div class="card-header card-header-info">
+              <h4 class="card-title">All Users</h4>
+            </div>
+            <div class="card-body table-responsive">
+              <div class="d-flex justify-content-end mb-3">
+                <a href="#addNotificationModal" class="btn btn-info add-notification" style=" color: rgb(247, 247, 247);">
+                  Add Notification
+                </a>
+              </div>
+              <div id="notificationsApiError" class="alert alert-danger" role="alert" style="display: none;"></div>
+              <table class="table table-hover">
+                <thead class="text-info">
+                  <tr>
+                    <th>Message</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="notificationsTable">
+               
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<div id="addNotificationModal" role="dialog" aria-modal="true" aria-labelledby="addNotificationTitle">
+
+    <a href="#" class="notification-modal-backdrop" aria-label="Close dialog"></a>
+
+    <div class="notification-modal-content">
+
+        <div class="notification-modal-header">
+            <h4 id="addNotificationTitle">Add Notification</h4>
+            <a href="#" class="notification-modal-close" aria-label="Close">&times;</a>
+        </div>
+
+        <div class="notification-modal-body">
+
+            <label for="notificationMessage">Message</label>
+
+            <textarea
+                id="notificationMessage"
+                class="form-control"
+                rows="4"
+                placeholder="Write a message..."></textarea>
+            <div id="notificationSaveError" class="alert alert-danger mt-3" role="alert" style="display: none;"></div>
+
+        </div>
+
+        <div class="notification-modal-footer">
+
+            <a href="#" class="btn btn-default">Cancel</a>
+
+            <button type="button" class="btn btn-info" id="notificationForm">
+                Save
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>
+let notificationBeingEdited = null;
+let notificationBeingDeleted = null;
+
+function closeNotificationModal() {
+    history.replaceState(null, document.title, window.location.pathname + window.location.search);
+}
+
+function showApiError($target, xhr, error, fallback) {
+    const response = xhr && xhr.responseJSON;
+    $target
+        .text((response && (response.error || response.message)) || error || fallback)
+        .show();
+}
+
+function resetNotificationEditor() {
+    notificationBeingEdited = null;
+    $("#addNotificationTitle").text("Add Notification");
+    $("#notificationForm").text("Save");
+    $("#notificationMessage").val("");
+    $("#notificationSaveError").hide().text("");
+}
+
+$(document).on("click", ".add-notification", function () {
+    resetNotificationEditor();
+});
+
+$(document).on("click", ".edit-notification", function () {
+    notificationBeingEdited = $(this).data("notification");
+    $("#addNotificationTitle").text("Edit Notification");
+    $("#notificationForm").text("Update");
+    $("#notificationMessage").val(notificationBeingEdited.message || "");
+    $("#notificationSaveError").hide().text("");
+});
+
+$("#notificationForm").on("click", function () {
+    const message = $("#notificationMessage").val().trim();
+    if (!message) {
+        $("#notificationSaveError").text("Please enter a message.").show();
+        return;
+    }
+
+    const notification = notificationBeingEdited;
+    const payload = {
+        message: message,
+        receiver_type: notification ? notification.receiver_type : "all",
+        user_id: notification ? notification.user_id : null
+    };
+
+    $.ajax({
+        url: "http://localhost:8000/Messages" + (notification ? "/" + notification.id : ""),
+        method: notification ? "PUT" : "POST",
+        contentType: "application/json",
+        dataType: "json",
+        data: JSON.stringify(payload),
+        success: function (response) {
+            if (!response || !response.message) {
+                $("#notificationSaveError")
+                    .text("The Messages API returned an unexpected response.")
+                    .show();
+                return;
+            }
+
+            resetNotificationEditor();
+            closeNotificationModal();
+            getNotifications();
+        },
+        error: function (xhr, status, error) {
+            showApiError(
+                $("#notificationSaveError"),
+                xhr,
+                error,
+                "Could not save this notification."
+            );
+        }
+    });
+});
+
+$(document).on("click", ".delete-notification", function () {
+    notificationBeingDeleted = $(this).data("notification");
+    $("#deleteNotificationMessage").text(
+        "Are you sure you want to delete: " + (notificationBeingDeleted.message || "") + "?"
+    );
+    $("#notificationDeleteError").hide().text("");
+});
+
+$("#confirmDeleteNotification").on("click", function () {
+    if (!notificationBeingDeleted) {
+        $("#notificationDeleteError").text("Select a notification to delete.").show();
+        return;
+    }
+
+    $.ajax({
+        url: "http://localhost:8000/Messages/" + notificationBeingDeleted.id,
+        method: "DELETE",
+        dataType: "json",
+        success: function (response) {
+            if (!response || !response.message) {
+                $("#notificationDeleteError")
+                    .text("The Messages API returned an unexpected response.")
+                    .show();
+                return;
+            }
+
+            notificationBeingDeleted = null;
+            closeNotificationModal();
+            getNotifications();
+        },
+        error: function (xhr, status, error) {
+            showApiError(
+                $("#notificationDeleteError"),
+                xhr,
+                error,
+                "Could not delete this notification."
+            );
+        }
+    });
+});
+
+function getNotifications() {
+    $.ajax({
+        url: "http://localhost:8000/Messages",
+        method: "GET",
+        dataType: "json",
+        success: function (response) {
+            const $table = $("#notificationsTable").empty();
+            if (!Array.isArray(response)) {
+                $("#notificationsApiError")
+                    .text("The Messages API returned an unexpected response.")
+                    .show();
+                return;
+            }
+
+            $("#notificationsApiError").hide().text("");
+            if (response.length === 0) {
+                $("<tr>").append($("<td>", {
+                    colspan: 2,
+                    class: "text-center",
+                    text: "No Notifications Found"
+                })).appendTo($table);
+                return;
+            }
+
+            response.filter(function (notification) {
+                return notification.receiver_type !== "single";
+            }).forEach(function (notification) {
+                const $row = $("<tr>");
+                $("<td>").text(notification.message || "").appendTo($row);
+
+                const $actions = $('<td class="text-right">').appendTo($row);
+                $("<a>", {
+                    href: "#addNotificationModal",
+                    class: "btn btn-info btn-sm edit-notification",
+                    text: "Edit"
+                }).data("notification", notification).appendTo($actions);
+                $("<a>", {
+                    href: "#deleteNotificationModal",
+                    class: "btn btn-danger btn-sm delete-notification",
+                    text: "Delete"
+                }).data("notification", notification).appendTo($actions);
+
+                $table.append($row);
+            });
+        },
+        error: function (xhr, status, error) {
+            showApiError(
+                $("#notificationsApiError"),
+                xhr,
+                error,
+                "Could not load notifications from the API."
+            );
+        }
+    });
+}
+
+$(document).ready(function () {
+    getNotifications();
+});
+</script>
+</body>
+
+</html>

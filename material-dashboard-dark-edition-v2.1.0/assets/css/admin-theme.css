@@ -1,0 +1,213 @@
+:root {
+  --baby-blue: #a7d8f0;
+  --baby-blue-dark: #4a9fc8;
+  --baby-blue-light: #edf8fe;
+  --dashboard-text: #29485a;
+}
+
+body.dark-edition {
+  background: var(--baby-blue-light);
+  color: var(--dashboard-text) !important;
+}
+
+body.dark-edition a,
+body.dark-edition a:hover,
+body.dark-edition a:focus {
+  color: var(--baby-blue-dark) !important;
+}
+
+body.dark-edition .main-panel,
+body.dark-edition .content {
+  background: var(--baby-blue-light);
+}
+
+body.dark-edition.no-top-navbar .main-panel > .content {
+  margin-top: 0;
+}
+
+body.dark-edition .navbar,
+body.dark-edition .navbar.navbar-transparent {
+  background: #fff !important;
+}
+
+body.dark-edition .navbar .navbar-brand,
+body.dark-edition .navbar .nav-link,
+body.dark-edition .navbar .nav-link i,
+body.dark-edition .navbar .navbar-toggler .icon-bar {
+  color: var(--dashboard-text) !important;
+}
+
+body.dark-edition .sidebar,
+body.dark-edition .sidebar[data-background-color="black"] {
+  background: #fff !important;
+}
+
+body.dark-edition .sidebar .sidebar-background,
+body.dark-edition .sidebar .sidebar-background:after {
+  background: #fff !important;
+  opacity: 1;
+}
+
+body.dark-edition .sidebar .logo .simple-text,
+body.dark-edition .sidebar .nav .nav-item .nav-link,
+body.dark-edition .sidebar .nav .nav-item i {
+  color: var(--dashboard-text) !important;
+}
+
+body.dark-edition .sidebar li.active > a {
+  background: var(--baby-blue) !important;
+  color: var(--dashboard-text) !important;
+  box-shadow: none !important;
+}
+
+body.dark-edition .sidebar .nav .nav-item.active > a i {
+  color: var(--dashboard-text) !important;
+}
+
+body.dark-edition .card {
+  background: #fff;
+  color: var(--dashboard-text);
+}
+
+body.dark-edition .card [class*="card-header-"] {
+  background: var(--baby-blue) !important;
+  background-image: none !important;
+  color: var(--dashboard-text);
+}
+
+body.dark-edition .card .card-header .card-title,
+body.dark-edition .card .card-header .card-category,
+body.dark-edition .card .card-header .nav-tabs-title,
+body.dark-edition .card .card-header .nav-tabs .nav-link,
+body.dark-edition .card .card-header .nav-tabs .nav-link i {
+  color: var(--dashboard-text);
+}
+
+body.dark-edition .card .card-header .card-icon {
+  background: var(--baby-blue-dark) !important;
+  color: #fff;
+}
+
+body.dark-edition .card .card-header .card-icon i {
+  color: #fff;
+}
+
+body.dark-edition .card [class*="card-header-"] .ct-chart .ct-series-a .ct-point,
+body.dark-edition .card [class*="card-header-"] .ct-chart .ct-series-a .ct-line,
+body.dark-edition .card [class*="card-header-"] .ct-chart .ct-series-a .ct-bar,
+body.dark-edition .card [class*="card-header-"] .ct-chart .ct-series-a .ct-slice-donut,
+body.dark-edition .card [class*="card-header-"] .ct-chart .ct-series-a .ct-slice-pie,
+body.dark-edition .card [class*="card-header-"] .ct-chart .ct-series-a .ct-slice-donut-solid,
+body.dark-edition .card [class*="card-header-"] .ct-chart .ct-series-a .ct-area {
+  stroke: var(--baby-blue-dark) !important;
+}
+
+body.dark-edition .card [class*="card-header-"] .ct-chart .ct-series-a .ct-slice-pie,
+body.dark-edition .card [class*="card-header-"] .ct-chart .ct-series-a .ct-area {
+  fill: var(--baby-blue-dark) !important;
+}
+
+body.dark-edition .card [class*="card-header-"] .ct-chart .ct-label {
+  color: var(--dashboard-text) !important;
+  fill: var(--dashboard-text) !important;
+}
+
+body.dark-edition .card [class*="card-header-"] .ct-chart .ct-grid {
+  stroke: rgba(41, 72, 90, 0.18) !important;
+}
+
+body.dark-edition .card .card-title,
+body.dark-edition .card .card-category,
+body.dark-edition .card .card-description,
+body.dark-edition .card .card-footer .stats,
+body.dark-edition .table,
+body.dark-edition .table th,
+body.dark-edition .table td {
+  color: var(--dashboard-text) !important;
+}
+
+body.dark-edition .navbar .navbar-brand,
+body.dark-edition .navbar .nav-link,
+body.dark-edition .navbar .nav-link i,
+body.dark-edition .sidebar .logo .simple-text,
+body.dark-edition .sidebar .nav .nav-item .nav-link {
+  color: var(--dashboard-text) !important;
+}
+
+body.dark-edition .table thead th,
+body.dark-edition .table thead.text-warning th {
+  color: var(--baby-blue-dark) !important;
+}
+
+body.dark-edition .table td,
+body.dark-edition .table th {
+  border-color: #e2f1f9;
+}
+
+body.dark-edition .table-hover tbody tr:hover {
+  background: var(--baby-blue-light);
+}
+
+body.dark-edition .text-warning,
+body.dark-edition .text-success,
+body.dark-edition .text-danger,
+body.dark-edition .text-info,
+body.dark-edition .text-primary,
+body.dark-edition .warning-link {
+  color: var(--baby-blue-dark) !important;
+}
+
+body.dark-edition .btn-primary,
+body.dark-edition .btn-info,
+body.dark-edition .btn-success,
+body.dark-edition .btn-warning,
+body.dark-edition .btn-danger,
+body.dark-edition .btn-default {
+  background: var(--baby-blue-dark);
+  border-color: var(--baby-blue-dark);
+  color: #fff;
+}
+
+body.dark-edition .btn-primary:hover,
+body.dark-edition .btn-info:hover,
+body.dark-edition .btn-success:hover,
+body.dark-edition .btn-warning:hover,
+body.dark-edition .btn-danger:hover,
+body.dark-edition .btn-default:hover {
+  background: #378db7;
+  border-color: #378db7;
+  color: #fff;
+}
+
+body.dark-edition .fixed-plugin .dropdown > a {
+  background: var(--baby-blue-dark) !important;
+  color: #fff !important;
+}
+
+body.dark-edition .form-control,
+body.dark-edition .form-control:focus,
+body.dark-edition .input-group .form-control {
+  background-color: #fff;
+  color: var(--dashboard-text);
+}
+
+body.dark-edition .form-control::placeholder {
+  color: #718996;
+}
+
+body.dark-edition .footer,
+body.dark-edition .footer a {
+  color: var(--dashboard-text);
+}
+
+body.dark-edition .dropdown-menu,
+body.dark-edition .dropdown-menu .dropdown-item {
+  background-color: #fff;
+  color: var(--dashboard-text);
+}
+
+body.dark-edition .dropdown-menu .dropdown-item:hover,
+body.dark-edition .dropdown-menu .dropdown-item:focus {
+  background-color: var(--baby-blue-light);
+  color: var(--dashboard-text);
+}

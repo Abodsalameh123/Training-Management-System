@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <link rel="apple-touch-icon" sizes="76x76" href="../assets/img/apple-icon.png">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+  <title>
+    Material Dashboard Dark Edition by Creative Tim
+  </title>
+  <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0, shrink-to-fit=no' name='viewport' />
+  <!--     Fonts and icons     -->
+  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:400,700|Material+Icons" />
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/latest/css/font-awesome.min.css">
+  <!-- CSS Files -->
+  <link href="../assets/css/material-dashboard.css?v=2.1.0" rel="stylesheet" />
+  <!-- CSS Just for demo purpose, don't include it in your project -->
+  <link href="../assets/demo/demo.css" rel="stylesheet" />
+  <link href="../assets/css/admin-theme.css?v=2.1.1" rel="stylesheet" />
+</head>
+
+<body class="dark-edition no-top-navbar">
+  <div class="wrapper ">
+    <div class="sidebar" data-color="purple" data-background-color="black" data-image="../assets/img/sidebar-2.jpg">
+      <!--
+        Tip 1: You can change the color of the sidebar using: data-color="purple | azure | green | orange | danger"
+
+        Tip 2: you can also add an image using data-image tag
+    -->
+      <div class="logo">
+        <a href="http://www.creative-tim.com" class="simple-text logo-normal">
+          Creative Tim
+        </a>
+      </div>
+      <div class="sidebar-wrapper">
+        <ul class="nav">
+          <li class="nav-item  ">
+            <a class="nav-link" href="./dashboard.html">
+              <i class="material-icons">dashboard</i>
+              <p>Users</p>
+            </a>
+          </li>
+          <li class="nav-item ">
+            <a class="nav-link" href="./user.html">
+              <i class="material-icons">person</i>
+              <p>Latest News</p>
+            </a>
+          </li>
+          <li class="nav-item ">
+            <a class="nav-link" href="./tables.html">
+              <i class="material-icons">content_paste</i>
+              <p>Training Courses</p>
+            </a>
+          </li>
+          <li class="nav-item ">
+            <a class="nav-link" href="./typography.html">
+              <i class="material-icons">library_books</i>
+              <p>Latest Events</p>
+            </a>
+          </li>
+          <li class="nav-item ">
+            <a class="nav-link" href="./icons.html">
+              <i class="material-icons">bubble_chart</i>
+              <p>Attended Courses and Events</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-toggle="collapse" href="#mapsMenu">
+              <i class="material-icons">location_ons</i>
+              <p>JOBS <b class="caret"></b></p>
+            </a>
+            <div class="collapse" id="mapsMenu">
+              <ul class="nav">
+                <li class="nav-item">
+                  <a class="nav-link" href="./map.html"><span class="sidebar-mini">JOB MANAGEMENT</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="./location.html"><span class="sidebar-mini">recipients cv</span></a>
+                </li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item ">
+            <a class="nav-link" href="./notifications.html">
+              <i class="material-icons">notifications</i>
+              <p>Feedback</p>
+            </a>
+          </li>
+          <li class="nav-item active ">
+            <a class="nav-link" href="./police.html">
+              <i class="material-icons">unarchive</i>
+              <p>policy and privacy</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-toggle="collapse" href="#notificationsMenu">
+              <i class="material-icons">location_ons</i>
+              <p>Notifications <b class="caret"></b></p>
+            </a>
+            <div class="collapse" id="notificationsMenu">
+              <ul class="nav">
+                <li class="nav-item">
+                  <a class="nav-link" href="./alluser.html"><span class="sidebar-mini">All users</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="./speacil.html"><span class="sidebar-mini">Special notifications users</span></a>
+                </li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="main-panel">
+    
+      <div class="content">
+      
+          <div class="row ">
+            <div class="col-lg-12 col-md-400" >
+              <div class="card" >
+              
+                <div class="card-body table-responsive">
+                  <div class="d-flex justify-content-end mb-3">
+                    <button type="button" class="btn btn-success" id="addPolicyButton" data-toggle="modal" data-target="#addFeedbackModal">
+                      Add Policy
+                    </button>
+                  </div>
+                  <div id="policyApiAlert" class="alert" role="alert" style="display: none;"></div>
+                  <table class="table table-hover">
+                    <thead class="text-warning">
+                      <tr>
+                        <th>ID</th>
+                        <th>Content</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="policyTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="modal fade" id="addFeedbackModal" tabindex="-1" role="dialog" aria-labelledby="addFeedbackModalTitle" aria-hidden="true">
+              <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h5 class="modal-title" id="addFeedbackModalTitle">Policy Details</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                      <span aria-hidden="true">&times;</span>
+                    </button>
+                  </div>
+                  <div class="modal-body">
+                    <form id="policyForm">
+                      <div class="mb-3">
+                        <label class="form-label" for="policyId">ID</label>
+                        <input type="number" id="policyId" class="form-control" readonly>
+                      </div>
+                      <div class="mb-3">
+                        <label class="form-label" for="policyContent">Content</label>
+                        <textarea id="policyContent" name="title" class="form-control" rows="3" maxlength="255" required></textarea>
+                      </div>
+                      <div id="policyFormError" class="alert alert-danger" role="alert" style="display: none;"></div>
+                    </form>
+                  </div>
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="submit" form="policyForm" class="btn btn-success" id="savePolicyButton">Save</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+                <div class="modal fade" id="deletePolicyModal" tabindex="-1" role="dialog" aria-labelledby="deletePolicyModalTitle" aria-hidden="true">
+                  <div class="modal-dialog modal-dialog-centered modal-sm" role="document">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <h5 class="modal-title" id="deletePolicyModalTitle">Delete Policy?</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                          <span aria-hidden="true">&times;</span>
+                        </button>
+                      </div>
+                      <div class="modal-body text-center">
+                        <i class="fas fa-trash-alt text-danger" style="font-size: 42px;"></i>
+                        <p class="mt-3 mb-1">Are you sure you want to delete this policy?</p>
+                        <small class="text-muted">This action cannot be undone.</small>
+                        <div id="deletePolicyError" class="alert alert-danger mt-3" role="alert" style="display: none;"></div>
+                      </div>
+                      <div class="modal-footer justify-content-center">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-danger" id="confirmDeletePolicyButton">Delete</button>
+                      </div>
+                    </div>
+              </div>
+            </div>
+  </div>
+  <!--   Core JS Files   -->
+  <script src="../assets/js/core/jquery.min.js"></script>
+  <script src="../assets/js/core/popper.min.js"></script>
+  <script src="../assets/js/core/bootstrap-material-design.min.js"></script>
+  <script src="https://unpkg.com/default-passive-events"></script>
+  <script src="../assets/js/plugins/perfect-scrollbar.jquery.min.js"></script>
+  <!-- Place this tag in your head or just before your close body tag. -->
+  <script async defer src="https://buttons.github.io/buttons.js"></script>
+  <!--  Google Maps Plugin    -->
+  <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_KEY_HERE"></script>
+  <!-- Chartist JS -->
+  <script src="../assets/js/plugins/chartist.min.js"></script>
+  <!--  Notifications Plugin    -->
+  <script src="../assets/js/plugins/bootstrap-notify.js"></script>
+  <!-- Control Center for Material Dashboard: parallax effects, scripts for the example pages etc -->
+  <script src="../assets/js/material-dashboard.js?v=2.1.0"></script>
+  <!-- Material Dashboard DEMO methods, don't include it in your project! -->
+  <script src="../assets/demo/demo.js"></script>
+  <script>
+    $(document).ready(function() {
+      $().ready(function() {
+        $sidebar = $('.sidebar');
+
+        $sidebar_img_container = $sidebar.find('.sidebar-background');
+
+        $full_page = $('.full-page');
+
+        $sidebar_responsive = $('body > .navbar-collapse');
+
+        window_width = $(window).width();
+
+        $('.fixed-plugin a').click(function(event) {
+          // Alex if we click on switch, stop propagation of the event, so the dropdown will not be hide, otherwise we set the  section active
+          if ($(this).hasClass('switch-trigger')) {
+            if (event.stopPropagation) {
+              event.stopPropagation();
+            } else if (window.event) {
+              window.event.cancelBubble = true;
+            }
+          }
+        });
+
+        $('.fixed-plugin .active-color span').click(function() {
+          $full_page_background = $('.full-page-background');
+
+          $(this).siblings().removeClass('active');
+          $(this).addClass('active');
+
+          var new_color = $(this).data('color');
+
+          if ($sidebar.length != 0) {
+            $sidebar.attr('data-color', new_color);
+          }
+
+          if ($full_page.length != 0) {
+            $full_page.attr('filter-color', new_color);
+          }
+
+          if ($sidebar_responsive.length != 0) {
+            $sidebar_responsive.attr('data-color', new_color);
+          }
+        });
+
+        $('.fixed-plugin .background-color .badge').click(function() {
+          $(this).siblings().removeClass('active');
+          $(this).addClass('active');
+
+          var new_color = $(this).data('background-color');
+
+          if ($sidebar.length != 0) {
+            $sidebar.attr('data-background-color', new_color);
+          }
+        });
+
+        $('.fixed-plugin .img-holder').click(function() {
+          $full_page_background = $('.full-page-background');
+
+          $(this).parent('li').siblings().removeClass('active');
+          $(this).parent('li').addClass('active');
+
+
+          var new_image = $(this).find("img").attr('src');
+
+          if ($sidebar_img_container.length != 0 && $('.switch-sidebar-image input:checked').length != 0) {
+            $sidebar_img_container.fadeOut('fast', function() {
+              $sidebar_img_container.css('background-image', 'url("' + new_image + '")');
+              $sidebar_img_container.fadeIn('fast');
+            });
+          }
+
+          if ($full_page_background.length != 0 && $('.switch-sidebar-image input:checked').length != 0) {
+            var new_image_full_page = $('.fixed-plugin li.active .img-holder').find('img').data('src');
+
+            $full_page_background.fadeOut('fast', function() {
+              $full_page_background.css('background-image', 'url("' + new_image_full_page + '")');
+              $full_page_background.fadeIn('fast');
+            });
+          }
+
+          if ($('.switch-sidebar-image input:checked').length == 0) {
+            var new_image = $('.fixed-plugin li.active .img-holder').find("img").attr('src');
+            var new_image_full_page = $('.fixed-plugin li.active .img-holder').find('img').data('src');
+
+            $sidebar_img_container.css('background-image', 'url("' + new_image + '")');
+            $full_page_background.css('background-image', 'url("' + new_image_full_page + '")');
+          }
+
+          if ($sidebar_responsive.length != 0) {
+            $sidebar_responsive.css('background-image', 'url("' + new_image + '")');
+          }
+        });
+
+        $('.switch-sidebar-image input').change(function() {
+          $full_page_background = $('.full-page-background');
+
+          $input = $(this);
+
+          if ($input.is(':checked')) {
+            if ($sidebar_img_container.length != 0) {
+              $sidebar_img_container.fadeIn('fast');
+              $sidebar.attr('data-image', '#');
+            }
+
+            if ($full_page_background.length != 0) {
+              $full_page_background.fadeIn('fast');
+              $full_page.attr('data-image', '#');
+            }
+
+            background_image = true;
+          } else {
+            if ($sidebar_img_container.length != 0) {
+              $sidebar.removeAttr('data-image');
+              $sidebar_img_container.fadeOut('fast');
+            }
+
+            if ($full_page_background.length != 0) {
+              $full_page.removeAttr('data-image', '#');
+              $full_page_background.fadeOut('fast');
+            }
+
+            background_image = false;
+          }
+        });
+
+        $('.switch-sidebar-mini input').change(function() {
+          $body = $('body');
+
+          $input = $(this);
+
+          if (md.misc.sidebar_mini_active == true) {
+            $('body').removeClass('sidebar-mini');
+            md.misc.sidebar_mini_active = false;
+
+            $('.sidebar .sidebar-wrapper, .main-panel').perfectScrollbar();
+
+          } else {
+
+            $('.sidebar .sidebar-wrapper, .main-panel').perfectScrollbar('destroy');
+
+            setTimeout(function() {
+              $('body').addClass('sidebar-mini');
+
+              md.misc.sidebar_mini_active = true;
+            }, 300);
+          }
+
+          // we simulate the window Resize so the charts will get updated in realtime.
+          var simulateWindowResize = setInterval(function() {
+            window.dispatchEvent(new Event('resize'));
+          }, 180);
+
+          // we stop the simulation of Window Resize after the animations are completed
+          setTimeout(function() {
+            clearInterval(simulateWindowResize);
+          }, 1000);
+
+        });
+      });
+    });
+  </script>
+  <script>
+    $(function () {
+      var apiBaseUrl = 'http://localhost:8000';
+      var editingPolicyId = null;
+      var policyToDelete = null;
+
+      function policyRequest(id, method, payload) {
+        return $.ajax({
+          url: apiBaseUrl + '/PolicyPrivacy' + (id === null ? '' : '/' + id),
+          method: method,
+          dataType: 'json',
+          contentType: payload ? 'application/json; charset=UTF-8' : undefined,
+          data: payload ? JSON.stringify(payload) : undefined
+        });
+      }
+
+      function errorMessage(xhr) {
+        return (xhr.responseJSON && (xhr.responseJSON.error || xhr.responseJSON.message)) ||
+          (xhr.status ? xhr.statusText + ' (HTTP ' + xhr.status + ')' : 'Could not reach the API server.');
+      }
+
+      function showApiMessage(message, isError) {
+        $('#policyApiAlert')
+          .removeClass('alert-success alert-danger')
+          .addClass(isError ? 'alert-danger' : 'alert-success')
+          .text(message)
+          .show();
+      }
+
+      function loadPolicies() {
+        policyRequest(null, 'GET').done(function (policies) {
+          var $body = $('#policyTableBody').empty();
+          if (!Array.isArray(policies)) {
+            showApiMessage('The PolicyPrivacy API returned an unexpected response.', true);
+            return;
+          }
+          if (policies.length === 0) {
+            $('<tr>').append($('<td>', {
+              colspan: 3,
+              class: 'text-center',
+              text: 'No policies found.'
+            })).appendTo($body);
+            return;
+          }
+
+          policies.forEach(function (policy) {
+            var $row = $('<tr>');
+            $('<td>').text(policy.id).appendTo($row);
+            $('<td>').text(policy.title).appendTo($row);
+
+            var $actions = $('<td>').appendTo($row);
+            $('<button>', {
+              type: 'button',
+              class: 'btn btn-info btn-sm mr-2',
+              text: 'Edit'
+            }).on('click', function () {
+              editingPolicyId = policy.id;
+              $('#policyId').val(policy.id);
+              $('#policyContent').val(policy.title);
+              $('#policyFormError').hide().text('');
+              $('#addFeedbackModalTitle').text('Edit Policy');
+              $('#savePolicyButton').text('Update');
+              $('#addFeedbackModal').modal('show');
+            }).appendTo($actions);
+
+            $('<button>', {
+              type: 'button',
+              class: 'btn btn-danger btn-sm',
+              text: 'Delete'
+            }).on('click', function () {
+              policyToDelete = policy.id;
+              $('#deletePolicyError').hide().text('');
+              $('#deletePolicyModal').modal('show');
+            }).appendTo($actions);
+
+            $body.append($row);
+          });
+        }).fail(function (xhr) {
+          showApiMessage('Could not load policies: ' + errorMessage(xhr), true);
+        });
+      }
+
+      $('#addPolicyButton').on('click', function () {
+        editingPolicyId = null;
+        $('#policyForm')[0].reset();
+        $('#policyId').val('');
+        $('#policyFormError').hide().text('');
+        $('#addFeedbackModalTitle').text('Policy Details');
+        $('#savePolicyButton').text('Save');
+      });
+
+      $('#policyForm').on('submit', function (event) {
+        event.preventDefault();
+        var payload = { title: $('#policyContent').val().trim() };
+        var method = editingPolicyId === null ? 'POST' : 'PUT';
+
+        policyRequest(editingPolicyId, method, payload)
+          .done(function () {
+            $('#addFeedbackModal').modal('hide');
+            showApiMessage('Policy saved successfully.', false);
+            loadPolicies();
+          })
+          .fail(function (xhr) {
+            $('#policyFormError').text(errorMessage(xhr)).show();
+          });
+      });
+
+      $('#confirmDeletePolicyButton').on('click', function () {
+        if (policyToDelete === null) {
+          $('#deletePolicyError').text('Select a policy to delete.').show();
+          return;
+        }
+
+        var $button = $(this).prop('disabled', true);
+        policyRequest(policyToDelete, 'DELETE')
+          .done(function () {
+            policyToDelete = null;
+            $('#deletePolicyModal').modal('hide');
+            showApiMessage('Policy deleted successfully.', false);
+            loadPolicies();
+          })
+          .fail(function (xhr) {
+            $('#deletePolicyError').text(errorMessage(xhr)).show();
+          })
+          .always(function () {
+            $button.prop('disabled', false);
+          });
+      });
+
+      loadPolicies();
+    });
+  </script>
+</body>
+
+</html>
